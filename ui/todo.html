@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>할 일 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app has-nav" data-check-scope="week">
+  <div class="page">
+    <div class="topbar">
+      <a class="icon-btn start" href="home.html" aria-label="홈으로">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <span class="pill white">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B4770" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        스탬프 <span data-done-count>2</span>개
+      </span>
+    </div>
+    <div>
+      <h1 class="h1">이번 주 할 일</h1>
+      <p class="sub" style="margin-top:4px">하나 챙길 때마다 스탬프가 쌓여요</p>
+    </div>
+
+    <section class="card" style="padding:6px 16px">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0 4px">
+        <span class="num" style="background:#2E3A63;color:#FFFFFF;width:26px;height:26px">의</span>
+        <h2 style="font-size:14px;font-weight:700;color:#3B4770">건강</h2>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="건강검진 예약하기" aria-pressed="false" aria-label="건강검진 예약하기 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">건강검진 예약하기</span><span class="small" style="font-size:12px">12/31 마감</span>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="15분 스트레칭 홈트" aria-pressed="false" aria-label="15분 스트레칭 홈트 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">15분 스트레칭 홈트</span><span class="small" style="font-size:12px">오늘</span>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="물 6잔 마시기" aria-pressed="false" aria-label="물 6잔 마시기 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">물 6잔 마시기</span><span class="small" style="font-size:12px">매일</span>
+      </div>
+    </section>
+
+    <section class="card" style="padding:6px 16px">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0 4px">
+        <span class="num" style="background:#2E3A63;color:#FFFFFF;width:26px;height:26px">식</span>
+        <h2 style="font-size:14px;font-weight:700;color:#3B4770">동네 밥집</h2>
+      </div>
+      <div class="task-row is-done" data-row>
+        <button type="button" class="check sm" data-check data-title="착한가격가게 한 곳 가보기" aria-pressed="true" aria-label="착한가격가게 한 곳 가보기 완료 취소"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">착한가격가게 한 곳 가보기</span><span class="small" style="font-size:12px">이번 주</span>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="장보기 목록 만들기" aria-pressed="false" aria-label="장보기 목록 만들기 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">장보기 목록 만들기</span><span class="small" style="font-size:12px">주말</span>
+      </div>
+    </section>
+
+    <section class="card" style="padding:6px 16px">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0 4px">
+        <span class="num" style="background:#2E3A63;color:#FFFFFF;width:26px;height:26px">주</span>
+        <h2 style="font-size:14px;font-weight:700;color:#3B4770">날씨와 집</h2>
+      </div>
+      <div class="task-row is-done" data-row>
+        <button type="button" class="check sm" data-check data-title="수도 계량기 감싸기" aria-pressed="true" aria-label="수도 계량기 감싸기 완료 취소"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">수도 계량기 감싸기</span><span class="small" style="font-size:12px">오늘 밤</span>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="창문 틈 문풍지 붙이기" aria-pressed="false" aria-label="창문 틈 문풍지 붙이기 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">창문 틈 문풍지 붙이기</span><span class="small" style="font-size:12px">이번 주</span>
+      </div>
+      <div class="task-row" data-row>
+        <button type="button" class="check sm" data-check data-title="관리비 납부일 등록하기" aria-pressed="false" aria-label="관리비 납부일 등록하기 했어요"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <span class="label-text">관리비 납부일 등록하기</span><span class="small" style="font-size:12px">1분</span>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <a href="home.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+    <a href="todo.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg>할 일</a>
+    <a href="info.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>정보</a>
+  </nav>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

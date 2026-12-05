@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app splash">
+  <div class="rain" aria-hidden="true">
+    <span style="--a:.22;left:5%;font-size:15px;animation-duration:11s;animation-delay:-1s">오늘 춥대, 따뜻하게 입어</span>
+    <span style="--a:.18;left:54%;font-size:13px;animation-duration:9s;animation-delay:-4s">마스크 챙겨</span>
+    <span style="--a:.26;left:61%;font-size:17px;animation-duration:13s;animation-delay:-7s">분리수거 잊지 마</span>
+    <span style="--a:.24;left:8%;font-size:18px;animation-duration:12s;animation-delay:-9s">물 좀 자주 마셔</span>
+    <span style="--a:.16;left:38%;font-size:12px;animation-duration:10s;animation-delay:-2.5s">끼니 거르지 마</span>
+    <span style="--a:.18;left:2%;font-size:13px;animation-duration:9.5s;animation-delay:-6s">일찍 자고 푹 쉬어</span>
+    <span style="--a:.2;left:58%;font-size:14px;animation-duration:11.5s;animation-delay:-10.5s">공과금 납부일 확인해</span>
+    <span style="--a:.22;left:23%;font-size:16px;animation-duration:14s;animation-delay:-3s">건강검진 받았어?</span>
+    <span style="--a:.16;left:67%;font-size:12px;animation-duration:8.5s;animation-delay:-5.5s">우산 챙겨 가</span>
+    <span style="--a:.2;left:11%;font-size:14px;animation-duration:12.5s;animation-delay:-12s">지원금 신청 잊지 마</span>
+    <span style="--a:.22;left:50%;font-size:16px;animation-duration:10.5s;animation-delay:-8s">오늘도 잘 챙겨</span>
+    <span style="--a:.18;left:31%;font-size:13px;animation-duration:13.5s;animation-delay:-11s">오늘도 고생했어</span>
+  </div>
+
+  <div style="position:relative;z-index:1;min-height:100dvh;padding:40px 28px 36px;display:flex;flex-direction:column">
+    <div class="brand" style="font-size:15px;font-weight:700">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 1-4 0"/></svg>
+      잔소리 예보
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0">
+      <svg width="92" height="92" viewBox="0 0 100 100" fill="none" role="img" aria-label="빗방울이 떨어지는 우산">
+        <path d="M14 50a36 36 0 0 1 72 0c-5-5-11-5-15 0-4-5-10-5-14 0-4-5-10-5-14 0-4-5-10-5-15 0-4-5-10-5-14 0z" fill="#8EA3CF"/>
+        <path d="M50 14v4" stroke="#2E3A63" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 50v28a7 7 0 0 1-14 0" stroke="#2E3A63" stroke-width="4" stroke-linecap="round"/>
+        <path class="drop" d="M20 14l-3 6" stroke="#8EA3CF" stroke-width="3" stroke-linecap="round"/>
+        <path class="drop" style="animation-delay:.5s" d="M84 12l-3 6" stroke="#8EA3CF" stroke-width="3" stroke-linecap="round"/>
+        <path class="drop" style="animation-delay:1s" d="M72 4l-2 5" stroke="#8EA3CF" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p style="margin-top:22px;font-size:11px;font-weight:700;letter-spacing:3.5px;color:#4C5A85">YOUR DAILY CARE FORECAST</p>
+      <h1 style="margin-top:10px;font-size:52px;line-height:1.05;font-weight:900;letter-spacing:-2px">잔소리 예보</h1>
+      <p style="margin-top:22px;font-size:16px;line-height:1.7;color:#3B4770;font-weight:500">오늘도 당신을 챙기는 잔소리가 내립니다.<br>혼자 살아도, 혼자 챙기지 않도록.</p>
+      <div style="margin-top:34px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <span class="pill white" style="font-weight:500">의 · 건강</span>
+        <span class="pill white" style="font-weight:500">식 · 동네 밥집</span>
+        <span class="pill white" style="font-weight:500">주 · 날씨·집</span>
+      </div>
+    </div>
+
+    <a class="btn" href="onboarding.html">
+      오늘의 잔소리 확인하기
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a href="home.html" style="margin-top:14px;text-align:center;font-size:14px;font-weight:500;color:#3B4770">이미 계정이 있어요</a>
+    <p style="margin-top:18px;text-align:center;font-size:12px;letter-spacing:2px;color:#5E6A8A">작은 잔소리, 든든한 일상.</p>
+  </div>
+</main>
+</body>
+</html>

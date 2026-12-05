@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>의 · 건강 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app has-nav">
+  <div class="page">
+    <div class="title-row">
+      <a class="icon-btn start" href="info.html" aria-label="정보로">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <h1 class="h1-sm">의 · 건강</h1>
+    </div>
+
+    <section class="card lg" aria-labelledby="hc">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <p style="font-size:13px;font-weight:700;color:#4C5A85">국가 일반건강검진</p>
+          <h2 id="hc" style="margin-top:4px;font-size:22px;line-height:1.3;font-weight:900;letter-spacing:-.6px">땡땡님은 올해<br>검진 대상이에요</h2>
+        </div>
+        <div style="text-align:center;padding:10px 12px;border-radius:16px;background:#FFE8E3">
+          <p style="font-size:12px;font-weight:700;color:#9B2C17">마감까지</p>
+          <p style="font-size:24px;font-weight:900;color:#7E2412;letter-spacing:-1px">D-26</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div style="padding:12px;border-radius:14px;background:#F3F5FA">
+          <p style="font-size:12px;color:#4C5A85">대상</p>
+          <p style="margin-top:2px;font-size:15px;font-weight:700">짝수년생 (2004년생)</p>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:#F3F5FA">
+          <p style="font-size:12px;color:#4C5A85">기한</p>
+          <p style="margin-top:2px;font-size:15px;font-weight:700">12월 31일까지</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:13px;line-height:1.6;color:#4C5A85">일반검진은 본인 부담이 없어요. 연말엔 예약이 몰리니 이번 주에 잡아두세요. 정확한 대상 여부는 공단에서 확인해요.</p>
+      <a class="btn md" href="https://www.nhis.or.kr" target="_blank" rel="noopener" style="margin-top:14px">
+        건강보험공단에서 대상 조회
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </section>
+
+    <section class="card lg" aria-labelledby="ht" style="padding:18px 20px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 id="ht" class="h2">오늘의 홈트 · 15분</h2>
+        <span class="tag" style="font-size:12px;padding:4px 9px;border-radius:999px">추운 날 실내 추천</span>
+      </div>
+      <ol class="steps">
+        <li style="align-items:center"><span class="num">1</span><span style="flex:1;font-size:15px;font-weight:500">목·어깨 스트레칭</span><span class="small">3분</span></li>
+        <li style="align-items:center"><span class="num">2</span><span style="flex:1;font-size:15px;font-weight:500">스쿼트 15회 × 3세트</span><span class="small">6분</span></li>
+        <li style="align-items:center"><span class="num">3</span><span style="flex:1;font-size:15px;font-weight:500">플랭크 30초 × 4세트</span><span class="small">6분</span></li>
+      </ol>
+      <button type="button" class="btn md outline" style="margin-top:14px;width:100%" data-toggle aria-pressed="false" data-off="홈트 했어요" data-on="스탬프 받았어요">홈트 했어요</button>
+    </section>
+  </div>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <a href="home.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+    <a href="todo.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg>할 일</a>
+    <a href="info.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>정보</a>
+  </nav>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>온보딩 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app" style="display:flex;flex-direction:column;padding:24px 24px 32px">
+  <div class="topbar">
+    <a class="icon-btn start" href="index.html" aria-label="뒤로">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="display:flex;gap:6px" aria-hidden="true">
+      <span style="width:22px;height:6px;border-radius:3px;background:#2E3A63"></span>
+      <span style="width:6px;height:6px;border-radius:3px;background:#C9D1E4"></span>
+    </div>
+    <span style="width:44px"></span>
+  </div>
+
+  <h1 style="margin-top:18px;font-size:28px;line-height:1.3;font-weight:900;letter-spacing:-1px">어떤 잔소리가<br>필요할지 알려줘</h1>
+  <p class="sub" style="margin-top:8px">1분이면 끝나요. 나중에 언제든 바꿀 수 있어요.</p>
+
+  <form id="onboarding-form" style="margin-top:24px;display:flex;flex-direction:column;gap:18px" onsubmit="event.preventDefault(); location.href='home.html';">
+    <div class="field">
+      <label class="label" for="ob-region">사는 동네</label>
+      <div class="input-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4C5A85" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="ob-region" class="input" style="border:0;padding:0;height:auto;flex:1;outline:none;background:transparent" placeholder="읍·면·동으로 검색 (예: 안암동)">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="ob-year">태어난 해</label>
+      <input id="ob-year" class="input" inputmode="numeric" placeholder="예: 2004">
+      <span class="small" style="font-size:12px">건강검진 대상 연도를 알려드릴 때 써요</span>
+    </div>
+
+    <div class="field">
+      <span class="label">성별 <span style="font-weight:500;color:#5E6A8A">(선택)</span></span>
+      <div class="grid-3" data-choice-group role="group" aria-label="성별">
+        <button type="button" class="choice" aria-pressed="false" data-value="female">여성</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="male">남성</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="none">선택 안 함</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">지금 나는</span>
+      <div class="grid-4" data-choice-group role="group" aria-label="직업">
+        <button type="button" class="choice" aria-pressed="true" data-value="student">학생</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="job_seeker">취준</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="employee">직장</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="other">기타</button>
+      </div>
+    </div>
+  </form>
+
+  <div style="flex:1;min-height:24px"></div>
+  <p class="small" style="margin-bottom:12px;font-size:12px;line-height:1.6;text-align:center">시작하면 개인정보 수집·이용에 동의하게 돼요. <a href="profile.html" style="color:#3B4770">자세히</a></p>
+  <button class="btn" type="submit" form="onboarding-form">잔소리 받기 시작</button>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
