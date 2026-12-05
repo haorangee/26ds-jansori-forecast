@@ -1,6 +1,8 @@
-// 가이드 대체 데이터: DB(guides 테이블)가 붙기 전까지 화면에서 쓴다.
-// 내용은 db/seed/guides_b.sql 과 같아야 한다. 문구를 고치면 두 곳을 같이 고친다.
-// DB가 연결되면 getGuide()가 guides 테이블을 먼저 읽도록 바꾼다.
+// 해결 가이드 읽기.
+// getGuide()는 DB guides 테이블을 먼저 읽고, 못 읽으면 아래 대체 데이터를 쓴다.
+// 대체 데이터는 db/seed/guides_b.sql 과 같은 내용이다. 문구를 고치면 두 곳을 같이 고친다.
+import { cacheLife } from 'next/cache';
+import { supabaseAdmin } from '@/lib/supabase/server';
 
 export interface Guide {
   slug: string;
@@ -77,6 +79,40 @@ const GUIDES: Guide[] = [
   },
 ];
 
+const asSteps = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+
+/** DB에서 가이드 하나 읽기. 가이드는 자주 안 바뀌어서 1시간 캐시한다 */
+async function getGuideFromDb(slug: string): Promise<Guide | null> {
+  'use cache';
+  cacheLife('hours');
+  try {
+    const { data, error } = await supabaseAdmin()
+      .from('guides')
+      .select('slug, title, summary, prepare_steps, action_steps, source_url')
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .maybeSingle();
+    if (error || !data) return null;
+    return {
+      slug: data.slug,
+      title: data.title,
+      summary: data.summary ?? '',
+      prepareSteps: asSteps(data.prepare_steps),
+      actionSteps: asSteps(data.action_steps),
+      sourceUrl: data.source_url,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function getGuide(slug: string): Promise<Guide | null> {
-  return GUIDES.find((g) => g.slug === slug) ?? null;
+  return (await getGuideFromDb(slug)) ?? GUIDES.find((g) => g.slug === slug) ?? null;
+}
+
+/** slug → guides.id (cards.guide_id 저장용) */
+export async function guideIdsBySlug(slugs: string[]): Promise<Map<string, string>> {
+  if (slugs.length === 0) return new Map();
+  const { data } = await supabaseAdmin().from('guides').select('id, slug').in('slug', slugs);
+  return new Map((data ?? []).map((g) => [g.slug as string, g.id as string]));
 }

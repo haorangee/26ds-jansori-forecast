@@ -11,6 +11,7 @@ import { tryGetForecast } from '@/features/weather/getForecast';
 import { evaluateFreeze, hourlySeries, weatherCards, weatherSummary, type Level } from '@/features/weather/rules';
 import { getGuide } from '@/features/guides/fallback';
 import { GuideTabs } from '@/features/guides/GuideTabs';
+import { toKst } from '@/lib/kst';
 
 export const metadata: Metadata = { title: '주 · 날씨와 집 | 잔소리 예보' };
 
@@ -52,7 +53,11 @@ async function WeatherAndGuide() {
   const series = hourlySeries(forecast, now);
   const maxAbs = Math.max(1, ...series.map((s) => Math.abs(s.tmp ?? 0)));
   const top = weatherCards(forecast, now).sort((a, b) => b.priority - a.priority)[0];
-  const guide = await getGuide(top?.guideSlug ?? 'freeze-pipe');
+  // 위험·가벼운 카드가 없는 날에는 계절에 맞는 가이드를 보여준다 (겨울: 한파, 여름: 폭염, 봄·가을: 없음)
+  const month = toKst(now).month;
+  const seasonal = month >= 11 || month <= 3 ? 'cold-wave' : month >= 6 && month <= 9 ? 'heat-wave' : null;
+  const guideSlug = top?.guideSlug ?? seasonal;
+  const guide = guideSlug ? await getGuide(guideSlug) : null;
 
   const title =
     freeze.level !== 'none'

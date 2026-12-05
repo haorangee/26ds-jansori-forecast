@@ -97,8 +97,11 @@ export function parseItems(items: KmaItem[], nx: number, ny: number): Forecast {
  * 환경 변수 KMA_SERVICE_KEY 에 공공데이터포털 '일반 인증키(Decoding)'를 넣는다.
  */
 export async function fetchForecast(nx: number, ny: number, now = new Date()): Promise<Forecast> {
-  const key = process.env.KMA_SERVICE_KEY;
-  if (!key) throw new Error('KMA_SERVICE_KEY 환경 변수가 없어요');
+  const rawKey = process.env.KMA_SERVICE_KEY?.trim();
+  if (!rawKey) throw new Error('KMA_SERVICE_KEY 환경 변수가 없어요');
+  // Encoding 키(%2B 같은 글자가 든 키)를 넣었어도 동작하도록 한 번 풀어 준다.
+  // 주소를 만들 때 다시 인코딩되므로 두 번 인코딩되는 문제를 막는다.
+  const key = /%[0-9A-Fa-f]{2}/.test(rawKey) ? decodeURIComponent(rawKey) : rawKey;
 
   const { baseDate, baseTime } = latestBaseTime(now);
   const items: KmaItem[] = [];
@@ -116,9 +119,13 @@ export async function fetchForecast(nx: number, ny: number, now = new Date()): P
       ny: String(ny),
     });
     const res = await fetch(`${ENDPOINT}?${params}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`단기예보 호출 실패: HTTP ${res.status}`);
-
     const text = await res.text();
+    if (!res.ok) {
+      // 공공데이터포털 게이트웨이는 오류 이유를 본문(XML/텍스트)에 담아 준다. 키 값은 본문에 없다.
+      const reason = text.replace(/\s+/g, ' ').slice(0, 300);
+      throw new Error(`단기예보 호출 실패: HTTP ${res.status} ${reason}`);
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let json: any;
     try {

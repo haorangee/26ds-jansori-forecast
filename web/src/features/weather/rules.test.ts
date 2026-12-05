@@ -57,11 +57,33 @@ test('한파: 내일 아침 최저 -13° → 한파 대비 카드 + 배너 헤�
   assert.match(s.headline, /최저 -13° 한파/);
 });
 
-test('포근한 날: 카드 없음, 배너는 안심 문구', () => {
+test('쌀쌀한 날(아침 최저 3°): 위험 카드 대신 가벼운 옷차림 카드, 배너는 안심 문구', () => {
   const f = fakeItems(Array(24).fill(5), 3, 10);
-  assert.equal(weatherCards(f, now).length, 0);
+  const cards = weatherCards(f, now);
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].title, '따뜻하게 입고 나가기');
+  assert.equal(cards[0].priority, 30);
+  assert.match(cards[0].body!, /아침 최저 3°, 낮 최고 10°/);
   assert.equal(weatherSummary(f, now).headline, '오늘은 날씨 걱정 없어요');
   assert.equal(weatherSummary(f, now).level, 'none');
+});
+
+test('아주 포근한 날(최저 12°, 최고 22°): 주 카드 없음', () => {
+  const f = fakeItems(Array(24).fill(15), 12, 22);
+  assert.equal(weatherCards(f, now).length, 0);
+});
+
+test('더운 날(최고 29°): 가벼운 물 챙기기 카드', () => {
+  const f = fakeItems(Array(24).fill(25), 21, 29);
+  const cards = weatherCards(f, now);
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].topicKey, 'heat_wave');
+  assert.equal(cards[0].title, '물 챙겨 나가기');
+});
+
+test('위험 카드가 있으면 가벼운 카드는 넣지 않음', () => {
+  const f = fakeItems(Array(24).fill(-11), -13, -2);
+  assert.ok(weatherCards(f, now).every((c) => !(c.context as { light?: boolean })?.light));
 });
 
 test('시간별 막대: 3시간 간격 6개', () => {

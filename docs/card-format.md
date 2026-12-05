@@ -42,7 +42,15 @@
 2. 남은 자리는 아직 안 나온 카테고리의 가장 높은 카드로 채워요 (의·식·주 골고루).
 3. 그래도 남으면 점수 순으로 채워요. 최대 3개.
 
-## A에게 필요한 것
+## A가 연결할 곳
 
-- 식 카드 만드는 함수 하나: `(user, now) => CardDraft | null`
-- 예: 이번 주 착한가격가게 미션 → `{ category: 'food', topicKey: 'good_price_store', title: '착한가격가게 한 곳 가보기', priority: 30, ... }`
+1. **식 카드**: `web/src/features/today/foodCards.ts` 의 `foodCardDrafts(user, now)` 를 채워 주세요.
+   지금은 빈 배열을 돌려줘요. 예: 이번 주 착한가격가게 미션 →
+   `{ category: 'food', topicKey: 'good_price_store', title: '착한가격가게 한 곳 가보기', priority: 30, guideSlug?: ... }`
+2. **홈 화면**: 서버 컴포넌트에서 `getTodayCards(user)` (`features/today/service.ts`)를 부르면
+   오늘 카드 3개(`Card[]`, id·position·response 포함)가 와요. 하루에 한 번만 골라 `cards` 테이블에 저장해요.
+   실시간 데이터라 `<Suspense>` 안에서, `await connection()` 다음에 불러야 해요.
+3. **API로 받고 싶으면**: `GET /api/today` (개발 중에는 `?reset=1` 로 오늘 카드를 다시 만들 수 있어요)
+4. **체크**: 카드의 `id`로 A의 체크 API를 만들면 돼요. `card_responses`(카드당 1줄)와 `stamps`에 기록.
+5. **사용자**: 지금은 `getCurrentUser()`(`features/dev/testUser.ts`)가 테스트 사용자(`db/seed/test_user.sql`)를 읽어요.
+   온보딩·로그인이 생기면 이 함수만 바꾸면 돼요.
