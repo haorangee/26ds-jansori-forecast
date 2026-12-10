@@ -1,0 +1,71 @@
+:global(body) {
+  margin: 0;
+  background: #dce1ec;
+  color: #2e3a63;
+  font-family: Arial, "Noto Sans KR", system-ui, sans-serif;
+}
+
+.screen {
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  overflow-x: hidden;
+  background: #eef1f7;
+  color: #2e3a63;
+}
+
+.page { display: flex; flex-direction: column; gap: 16px; padding: 24px 18px 32px; }
+.infoHeader { margin-bottom: 2px; }
+.infoTitle { font-size: 28px; line-height: 1.25; font-weight: 900; letter-spacing: -1px; }
+.subtitle { margin-top: 6px; color: #4c5a85; font-size: 14px; line-height: 1.5; }
+.tile { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 26px; text-decoration: none; transition: transform .15s ease; }
+.tile:hover { transform: translateY(-2px); }
+.white { border: 1px solid #dde3f0; background: #fff; color: #2e3a63; }
+.dark { background: #343a63; color: #fff; }
+.sky { background: #98a7d0; color: #26305a; }
+.tileHead { display: flex; align-items: center; justify-content: space-between; }
+.big { font-size: 48px; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+.pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.red { background: #ffe8e3; color: #7e2412; }
+.blue { background: #46548a; color: #fff; }
+.navy { background: #1f2847; color: #fff; }
+.tileTitle { font-size: 17px; font-weight: 900; }
+.tileCopy { margin-top: 3px; font-size: 14px; color: inherit; opacity: .82; }
+
+.backLink { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: #2e3a63; font-size: 14px; font-weight: 700; text-decoration: none; }
+.backLink span { font-size: 30px; line-height: 20px; }
+.foodHeader { margin-bottom: 2px; }
+.eyebrow { color: #5e6a8a; font-size: 13px; font-weight: 700; }
+.foodTitle { margin-top: 5px; font-size: 26px; line-height: 1.25; font-weight: 900; letter-spacing: -.8px; }
+.mission { padding: 18px 20px; border-radius: 22px; background: #343a63; color: #fff; }
+.missionLabel { color: #b9c7e6; font-size: 12px; font-weight: 700; letter-spacing: .5px; }
+.mission h2 { margin-top: 5px; font-size: 19px; line-height: 1.4; font-weight: 900; }
+.mission > p:last-child { margin-top: 10px; color: #c9d3ec; font-size: 13px; }
+.filterForm { padding: 16px; border: 1px solid #dde3f0; border-radius: 18px; background: #fff; }
+.filterLabel { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 800; }
+.filterControls { display: flex; gap: 8px; }
+.select { min-width: 0; flex: 1; height: 46px; padding: 0 12px; border: 1px solid #d5dbea; border-radius: 12px; background: #fff; color: #2e3a63; font: inherit; font-size: 14px; }
+.filterButton { height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #343a63; color: #fff; font: inherit; font-size: 14px; font-weight: 700; }
+.loading, .emptyState { padding: 18px; border-radius: 16px; background: #fff; color: #5e6a8a; font-size: 14px; line-height: 1.6; }
+.error { padding: 14px; border-radius: 14px; background: #ffe8e3; color: #7e2412; font-size: 13px; overflow-wrap: anywhere; }
+.storeSection { display: grid; gap: 12px; }
+.resultHeading { display: flex; align-items: baseline; justify-content: space-between; }
+.resultHeading h2 { font-size: 16px; font-weight: 900; }
+.resultHeading span { color: #5e6a8a; font-size: 13px; }
+.storeList { display: grid; gap: 10px; }
+.storeCard { padding: 16px; border: 1px solid #dde3f0; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgb(54 95 145 / 7%); }
+.storeTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.storeTag { color: #5e6a8a; font-size: 11px; font-weight: 700; }
+.storeName { margin-top: 4px; font-size: 17px; font-weight: 900; }
+.categoryTag { flex: none; padding: 5px 9px; border-radius: 999px; background: #f0f2f8; color: #3b4770; font-size: 11px; font-weight: 700; }
+.address { margin-top: 7px; color: #5e6a8a; font-size: 13px; line-height: 1.45; }
+.menuList { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid #f0f2f8; }
+.menuItem { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0 0; font-size: 13px; }
+.menuItem strong { color: #263f5d; white-space: nowrap; }
+.sourceNote { color: #8792b0; font-size: 11px; line-height: 1.5; }
+
+@media (max-width: 360px) {
+  .page { padding-right: 15px; padding-left: 15px; }
+  .tile { padding: 20px; }
+}
