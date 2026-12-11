@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 정보 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app" style="padding-bottom:32px">
+  <div class="page" style="gap:16px">
+    <a class="icon-btn start" href="home.html" aria-label="홈으로">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="width:72px;height:72px;border-radius:36px;background:#DDE3F0;display:flex;align-items:center;justify-content:center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </div>
+      <div>
+        <h1 style="font-size:24px;font-weight:900;letter-spacing:-.8px">땡땡님</h1>
+        <p class="sub" style="margin-top:2px">학생 · 성북구 안암동</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div style="padding:14px 12px;border-radius:16px;background:#FFF1E4">
+        <p style="font-size:12px;font-weight:700;color:#9A4A0F">연속 기록</p>
+        <p style="margin-top:4px;font-size:22px;font-weight:900;color:#7A3A0B">27일</p>
+      </div>
+      <div class="card" style="padding:14px 12px;border-radius:16px">
+        <p style="font-size:12px;font-weight:700;color:#4C5A85">스탬프</p>
+        <p style="margin-top:4px;font-size:22px;font-weight:900">64개</p>
+      </div>
+      <div class="card" style="padding:14px 12px;border-radius:16px">
+        <p style="font-size:12px;font-weight:700;color:#4C5A85">이번 달</p>
+        <p style="margin-top:4px;font-size:22px;font-weight:900">12/15</p>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin-bottom:8px;font-size:13px;font-weight:700;color:#4C5A85">이번 주 스탬프</p>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center" id="week-stamps"></div>
+    </div>
+
+    <nav class="card" aria-label="설정 메뉴" style="padding:0;border-radius:20px;overflow:hidden">
+      <a href="onboarding.html" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;border-bottom:1px solid #F0F2F8;text-decoration:none"><span style="font-size:15px;font-weight:500">내 정보 수정</span><span class="small">지역 · 나이 · 직업 ›</span></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;border-bottom:1px solid #F0F2F8;text-decoration:none"><span style="font-size:15px;font-weight:500">알림 시간</span><span class="small">매일 저녁 8시 ›</span></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;border-bottom:1px solid #F0F2F8;text-decoration:none"><span style="font-size:15px;font-weight:500">공과금 등록</span><span class="small">0개 ›</span></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;border-bottom:1px solid #F0F2F8;text-decoration:none"><span style="font-size:15px;font-weight:500">알림 받기 설정</span><span class="small">켜짐 ›</span></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;text-decoration:none"><span style="font-size:15px;font-weight:500">개인정보 처리방침</span><span class="small">›</span></a>
+    </nav>
+  </div>
+</main>
+<script>
+  // 이번 주 스탬프 (예시 값: 월~금 완료)
+  (function () {
+    var days = ['월', '화', '수', '목', '금', '토', '일'];
+    var filled = [true, true, true, true, true, false, false];
+    var box = document.getElementById('week-stamps');
+    days.forEach(function (d, i) {
+      var cell = document.createElement('div');
+      cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
+      var dot = document.createElement('span');
+      dot.style.cssText = filled[i]
+        ? 'width:38px;height:38px;border-radius:19px;background:#2E3A63;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900'
+        : 'width:38px;height:38px;border-radius:19px;border:2px dashed #C3CBE0;box-sizing:border-box';
+      if (filled[i]) dot.textContent = '✓';
+      var label = document.createElement('span');
+      label.className = 'small';
+      label.style.fontSize = '12px';
+      label.textContent = d;
+      cell.appendChild(dot);
+      cell.appendChild(label);
+      box.appendChild(cell);
+    });
+  })();
+</script>
+</body>
+</html>
