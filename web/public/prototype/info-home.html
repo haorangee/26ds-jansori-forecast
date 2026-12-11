@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주 · 날씨와 집 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app has-nav">
+  <div class="page">
+    <div class="title-row">
+      <a class="icon-btn start" href="info.html" aria-label="정보로">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <h1 class="h1-sm">주 · 날씨와 집</h1>
+    </div>
+
+    <section class="card dark lg" aria-labelledby="fz" style="padding:18px 20px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span class="pill red">동파 위험 높음</span>
+        <span style="font-size:12px;color:#B9C7E6">안암동 · 예시 예보</span>
+      </div>
+      <h2 id="fz" style="margin-top:10px;font-size:20px;line-height:1.35;font-weight:900;letter-spacing:-.6px">영하가 14시간 이어져요<br>수도 계량기를 감싸 주세요</h2>
+      <div id="hourly" aria-label="시간별 기온" style="margin-top:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:92px"></div>
+    </section>
+
+    <section class="card lg" aria-labelledby="gd" style="padding:16px 18px">
+      <h2 id="gd" class="h2" style="margin-bottom:10px">동파 해결 가이드</h2>
+      <div class="segment" role="tablist" data-tabs aria-label="가이드 종류">
+        <button type="button" role="tab" data-tab="prep" aria-selected="true">미리 준비</button>
+        <button type="button" role="tab" data-tab="fix" aria-selected="false">이미 얼었을 때</button>
+      </div>
+      <ol class="steps" data-panel="prep">
+        <li><span class="num sm">1</span><span>수도 계량기함을 헌 옷이나 수건으로 채워 막아요</span></li>
+        <li><span class="num sm">2</span><span>외출하거나 잠들 때 수도꼭지를 조금 틀어 물이 흐르게 해요</span></li>
+        <li><span class="num sm">3</span><span>보일러는 끄지 말고 외출 모드로 두세요</span></li>
+      </ol>
+      <ol class="steps" data-panel="fix" hidden>
+        <li><span class="num sm">1</span><span>미지근한 물수건으로 언 배관을 천천히 녹여요</span></li>
+        <li><span class="num sm">2</span><span>뜨거운 물이나 불은 배관이 터질 수 있어 쓰지 마세요</span></li>
+        <li><span class="num sm">3</span><span>계량기가 깨졌다면 관리사무소나 수도사업소에 연락해요</span></li>
+      </ol>
+    </section>
+
+    <a class="card soft" href="profile.html" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;text-decoration:none">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+      <span style="flex:1;font-size:15px;font-weight:700">공과금 날짜 등록하고 알림 받기</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <a href="home.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+    <a href="todo.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg>할 일</a>
+    <a href="info.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>정보</a>
+  </nav>
+</main>
+<script src="js/app.js"></script>
+<script>
+  // 시간별 기온 막대 (예시 값 — 나중에 /today API의 예보 값으로 교체)
+  (function () {
+    var hours = [['21시', -4], ['00시', -7], ['03시', -9], ['06시', -9], ['09시', -6], ['12시', -2]];
+    var box = document.getElementById('hourly');
+    hours.forEach(function (h) {
+      var col = document.createElement('div');
+      col.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
+      var t = document.createElement('span');
+      t.style.cssText = 'font-size:12px;font-weight:700';
+      t.textContent = h[1] + '°';
+      var bar = document.createElement('div');
+      bar.style.cssText = 'width:100%;border-radius:8px;background:#8EA3CF;height:' + Math.round(Math.abs(h[1]) / 9 * 48 + 6) + 'px';
+      var at = document.createElement('span');
+      at.style.cssText = 'font-size:11px;color:#B9C7E6';
+      at.textContent = h[0];
+      col.appendChild(t); col.appendChild(bar); col.appendChild(at);
+      box.appendChild(col);
+    });
+  })();
+</script>
+</body>
+</html>
