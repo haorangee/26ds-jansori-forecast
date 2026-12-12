@@ -1,0 +1,17 @@
+{
+  "name": "잔소리 예보",
+  "short_name": "잔소리 예보",
+  "start_url": "/prototype/index.html",
+  "scope": "/prototype/",
+  "display": "standalone",
+  "background_color": "#EEF1F7",
+  "theme_color": "#2E3A63",
+  "icons": [
+    {
+      "src": "/prototype/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

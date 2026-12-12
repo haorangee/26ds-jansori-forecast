@@ -6,7 +6,40 @@
   var PROFILE_KEY = 'jansori-onboarding';
   var BILLS_KEY = 'jansori-bills';
   var BILL_NOTIFIED_KEY = 'jansori-bills-notified';
+  var CHECKS_KEY = 'jansori-task-checks';
   var SEOUL_DISTRICTS = ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'];
+
+  var serviceWorkerReady = null;
+  if ('serviceWorker' in navigator) {
+    serviceWorkerReady = navigator.serviceWorker.register('/prototype/sw.js')
+      .then(function () { return navigator.serviceWorker.ready; })
+      .catch(function () { return null; });
+  }
+
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function isInstalledApp() {
+    return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  }
+
+  function needsIOSHomeScreenInstall() {
+    return isIOS() && !isInstalledApp();
+  }
+
+  function showNotification(title, options) {
+    if (serviceWorkerReady) {
+      return serviceWorkerReady.then(function (registration) {
+        if (registration && registration.showNotification) return registration.showNotification(title, options);
+        if ('Notification' in window) return new Notification(title, options);
+        throw new Error('이 브라우저는 알림을 지원하지 않아요.');
+      });
+    }
+    if ('Notification' in window) return Promise.resolve().then(function () { return new Notification(title, options); });
+    return Promise.reject(new Error('이 브라우저는 알림을 지원하지 않아요.'));
+  }
 
   function readProfile() {
     try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); }
@@ -45,13 +78,13 @@
     readBills().forEach(function (bill) {
       var dueKey = bill.recurrence === 'monthly' ? dateKey.slice(0, 7) : dateKey;
       if (!billDueToday(bill, now) || sent[bill.id] === dueKey) return;
-      var notification = new Notification('오늘은 ' + bill.label + ' 납부일이에요', {
+      showNotification('오늘은 ' + bill.label + ' 납부일이에요', {
         body: bill.recurrence === 'monthly' ? '매월 ' + bill.dayOfMonth + '일로 등록한 일정이에요.' : '오늘 납부일로 등록한 일정이에요.'
-      });
-      notification.onclick = function () { window.focus(); window.location.href = 'bills.html'; };
-      sent[bill.id] = dueKey;
+      }).then(function () {
+        sent[bill.id] = dueKey;
+        localStorage.setItem(BILL_NOTIFIED_KEY, JSON.stringify(sent));
+      }).catch(function () {});
     });
-    localStorage.setItem(BILL_NOTIFIED_KEY, JSON.stringify(sent));
   }
 
   function initBills() {
@@ -102,12 +135,17 @@
     });
 
     function updatePermissionStatus() {
-      if (!('Notification' in window)) {
+      if (needsIOSHomeScreenInstall()) {
+        permissionStatus.textContent = '아이폰 Safari에서는 공유 버튼 → 홈 화면에 추가 후, 설치된 아이콘으로 열어 알림을 켜 주세요.';
+        permissionButton.disabled = false;
+        permissionButton.textContent = '홈 화면에 추가 안내';
+        permissionButton.classList.remove('is-on');
+      } else if (!('Notification' in window)) {
         permissionStatus.textContent = '이 브라우저는 알림을 지원하지 않아요.';
         permissionButton.disabled = true;
         permissionButton.textContent = '지원 안 함';
       } else if (Notification.permission === 'granted') {
-        permissionStatus.textContent = '알림이 켜져 있어요. 등록한 납부일에 알려드릴게요.';
+        permissionStatus.textContent = '알림 권한이 켜져 있어요. 납부일 확인은 사이트를 열었을 때 진행돼요.';
         permissionButton.textContent = '알림 켜짐';
         permissionButton.classList.add('is-on');
       } else if (Notification.permission === 'denied') {
@@ -121,6 +159,10 @@
       }
     }
     permissionButton.addEventListener('click', function () {
+      if (needsIOSHomeScreenInstall()) {
+        permissionStatus.textContent = 'Safari 하단 공유 버튼 → 홈 화면에 추가 → 새로 생긴 잔소리 예보 아이콘으로 실행한 뒤 알림을 켜 주세요.';
+        return;
+      }
       if (!('Notification' in window)) return;
       if (Notification.permission === 'denied') {
         permissionStatus.textContent = '주소창 왼쪽 아이콘 → 이 사이트에 대한 권한 → 알림 → 허용을 선택하세요. 차단을 풀면 이 페이지에서 알림 켜기를 다시 누를 필요 없이 바로 적용돼요.';
@@ -132,6 +174,10 @@
       });
     });
     testNotificationButton.addEventListener('click', function () {
+      if (needsIOSHomeScreenInstall()) {
+        permissionStatus.textContent = '먼저 Safari 공유 버튼 → 홈 화면에 추가를 선택하고, 설치된 앱을 열어 테스트해 주세요.';
+        return;
+      }
       if (!('Notification' in window)) {
         permissionStatus.textContent = '이 브라우저는 알림을 지원하지 않아요.';
         return;
@@ -140,24 +186,12 @@
         var bill = readBills()[0];
         var label = bill ? bill.label : '공과금';
         var recurrenceCopy = bill && bill.recurrence === 'monthly' ? '매월 ' + bill.dayOfMonth + '일로 등록한 일정이에요.' : bill && bill.dueDate ? bill.dueDate + ' 납부일로 등록한 일정이에요.' : '등록한 납부일 알림 예시예요.';
-        try {
-          var notification = new Notification('오늘은 ' + label + ' 납부일이에요', { body: recurrenceCopy });
-          notification.onclick = function () { window.focus(); window.location.href = 'bills.html'; };
+        showNotification('오늘은 ' + label + ' 납부일이에요', { body: recurrenceCopy, data: { url: '/prototype/bills.html' } })
+          .then(function () {
           permissionStatus.textContent = '브라우저에 테스트 알림 표시를 요청했어요. 표시 여부를 확인하고 있어요.';
-          var showTimer = window.setTimeout(function () {
-            permissionStatus.textContent = '브라우저에서 표시 확인을 받지 못했어요. Windows의 Microsoft Edge 알림과 방해 금지 설정을 확인해 주세요.';
-          }, 2500);
-          notification.onshow = function () {
-            window.clearTimeout(showTimer);
-            permissionStatus.textContent = '브라우저에서 알림 표시를 확인했어요. 배너가 안 보이면 Windows 알림 센터도 확인해 주세요.';
-          };
-          notification.onerror = function () {
-            window.clearTimeout(showTimer);
-            permissionStatus.textContent = '브라우저가 알림을 표시하지 못했어요. Edge와 Windows 알림 설정을 확인해 주세요.';
-          };
-        } catch (error) {
-          permissionStatus.textContent = '알림 생성 실패: ' + (error && error.message ? error.message : '이 브라우저에서는 표시할 수 없어요.');
-        }
+          }).catch(function (error) {
+            permissionStatus.textContent = '알림 생성 실패: ' + (error && error.message ? error.message : '브라우저 알림 설정을 확인해 주세요.');
+          });
       }
       if (Notification.permission === 'granted') showTestNotification();
       else if (Notification.permission === 'denied') permissionStatus.textContent = '주소창 왼쪽 사이트 설정에서 알림을 허용해 주세요.';
@@ -458,16 +492,34 @@
   }
 
   document.querySelectorAll('[data-check]').forEach(function (btn) {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CHECKS_KEY) || '{}'); } catch (_) { saved = {}; }
+    var title = btn.getAttribute('data-title') || '';
+    if (!Object.prototype.hasOwnProperty.call(saved, title)) {
+      saved[title] = btn.getAttribute('aria-pressed') === 'true';
+      try { localStorage.setItem(CHECKS_KEY, JSON.stringify(saved)); } catch (_) {}
+    } else {
+      var initiallyOn = saved[title] === true;
+      btn.setAttribute('aria-pressed', String(initiallyOn));
+      var initialRow = btn.closest('[data-row]');
+      if (initialRow) initialRow.classList.toggle('is-done', initiallyOn);
+      btn.setAttribute('aria-label', title + (initiallyOn ? ' 완료 취소' : ' 했어요'));
+    }
     btn.addEventListener('click', function () {
       var on = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(on));
       var row = btn.closest('[data-row]');
       if (row) row.classList.toggle('is-done', on);
       var title = btn.getAttribute('data-title') || '';
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(CHECKS_KEY) || '{}'); } catch (_) { saved = {}; }
+      saved[title] = on;
+      try { localStorage.setItem(CHECKS_KEY, JSON.stringify(saved)); } catch (_) {}
       btn.setAttribute('aria-label', title + (on ? ' 완료 취소' : ' 했어요'));
       updateCounts();
     });
   });
+  updateCounts();
 
   // 2) 한 개만 고르는 칩: [data-choice-group] 안의 버튼
   document.querySelectorAll('[data-choice-group]').forEach(function (group) {

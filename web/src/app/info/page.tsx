@@ -7,9 +7,6 @@ import { BackLink } from '@/components/BackLink';
 import { BottomNav } from '@/components/BottomNav';
 import { getCurrentUser } from '@/features/dev/testUser';
 import { checkupInfo } from '@/features/health/checkup';
-import { findRegion } from '@/features/regions/regions';
-import { tryGetForecast } from '@/features/weather/getForecast';
-import { evaluateFreeze } from '@/features/weather/rules';
 
 export const metadata: Metadata = { title: '정보 보러가기 | 잔소리 예보' };
 
@@ -21,23 +18,6 @@ async function HealthBadge() {
   const info = checkupInfo(user.birthYear, user.gender, new Date());
   if (!info.eligibleThisYear) return <span className="pill white" style={{ fontSize: 12, padding: '5px 10px' }}>다음 검진 {info.nextYear}년</span>;
   return <span className="pill red">D-{info.dday} 검진 마감</span>;
-}
-
-/** 주: 오늘 밤 최저기온 배지 */
-async function HomeBadge() {
-  await connection();
-  const user = await getCurrentUser();
-  const region = findRegion(user.regionCode);
-  if (!region) return null;
-  const { forecast } = await tryGetForecast(region.nx, region.ny);
-  if (!forecast) return null;
-  const { minTemp } = evaluateFreeze(forecast, new Date());
-  if (minTemp === null) return null;
-  return (
-    <span className="pill" style={{ background: '#1F2847', color: '#FFFFFF', fontSize: 12, padding: '5px 10px' }}>
-      최저 {Math.round(minTemp)}°
-    </span>
-  );
 }
 
 export default function InfoPage() {
@@ -75,12 +55,10 @@ export default function InfoPage() {
           </div>
         </Link>
 
-        <Link className="tile sky" href="/info/home">
+        <Link className="tile sky" href="/prototype/info-home.html">
           <div className="tile-head">
             <span className="big">주</span>
-            <Suspense fallback={null}>
-              <HomeBadge />
-            </Suspense>
+            <span className="pill" style={{ background: '#1F2847', color: '#FFFFFF', fontSize: 12, padding: '5px 10px' }}>지역 예보</span>
           </div>
           <div>
             <p style={{ fontSize: 17, fontWeight: 900 }}>날씨와 집</p>
