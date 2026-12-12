@@ -44,7 +44,7 @@ export default function InfoPage() {
   return (
     <main className="app has-nav">
       <div className="page">
-        <BackLink href="/" label="홈으로" />
+        <BackLink href="/prototype/home.html" label="홈으로" />
         <div>
           <h1 style={{ fontSize: 28, fontWeight: 900, letterSpacing: -1 }}>정보 보러가기</h1>
           <p className="sub" style={{ marginTop: 4 }}>혼자 사는 일상에 필요한 것만 골랐어요</p>

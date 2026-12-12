@@ -106,7 +106,7 @@ export default function HomeInfoPage() {
           <WeatherAndGuide />
         </Suspense>
 
-        <Link className="card soft" href="/me" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 18, textDecoration: 'none' }}>
+        <Link className="card soft" href="/prototype/profile.html" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 18, textDecoration: 'none' }}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="4" y="5" width="16" height="15" rx="3" />
             <path d="M8 3v4M16 3v4M4 10h16" />

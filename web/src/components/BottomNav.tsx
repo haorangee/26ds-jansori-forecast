@@ -5,13 +5,13 @@ import { usePathname } from 'next/navigation';
 
 const TABS = [
   {
-    href: '/',
+    href: '/prototype/home.html', // TODO(A): 진짜 홈이 생기면 '/' 로
     label: '홈',
     match: (p: string) => p === '/',
     icon: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   },
   {
-    href: '/todo',
+    href: '/prototype/todo.html', // TODO(A): 진짜 할 일 화면이 생기면 '/todo' 로
     label: '할 일',
     match: (p: string) => p.startsWith('/todo'),
     icon: (
