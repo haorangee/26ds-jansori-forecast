@@ -533,7 +533,12 @@
     link.innerHTML = ARROW_SVG;
 
     row.append(btn, main, link);
+    bindCardCheck(btn, row, card);
+    return row;
+  }
 
+  // 오늘 카드 체크 (홈, 할 일 화면 공통) → /api/today/check 에 저장해서 두 화면이 같은 값을 본다
+  function bindCardCheck(btn, row, card) {
     btn.addEventListener('click', function () {
       var on = btn.getAttribute('aria-pressed') !== 'true';
       function apply(v) {
@@ -553,8 +558,69 @@
         .catch(function () { apply(!on); alert('저장하지 못했어요. 잠시 후 다시 눌러 주세요.'); })
         .then(function () { btn.disabled = false; });
     });
+  }
+
+  // 할 일 화면: 오늘 카드를 같은 분야(의·식·주) 칸에 넣는다. 같은 일을 하는 기본 항목이 있으면 그 자리를 대신한다.
+  var TOPIC_TASK = {
+    health_checkup: '건강검진 예약하기',
+    home_training: '15분 스트레칭 홈트',
+    good_price_store: '착한가격가게 한 곳 가보기',
+    freeze_pipe: '수도 계량기 감싸기',
+  };
+  var CHECK_SVG_SM = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+  function todoCardRow(card) {
+    var done = card.response === 'done';
+    var row = document.createElement('div');
+    row.className = 'task-row' + (done ? ' is-done' : '');
+    row.setAttribute('data-row', '');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'check sm';
+    btn.setAttribute('data-check', '');
+    btn.setAttribute('data-card-id', card.id);
+    btn.setAttribute('aria-pressed', String(done));
+    btn.setAttribute('aria-label', card.title + (done ? ' 완료 취소' : ' 했어요'));
+    btn.innerHTML = CHECK_SVG_SM;
+    var label = document.createElement('span'); label.className = 'label-text'; label.textContent = card.title;
+    var when = document.createElement('span'); when.className = 'small'; when.style.fontSize = '12px'; when.textContent = '오늘';
+    row.append(btn, label, when);
+    bindCardCheck(btn, row, card);
     return row;
   }
+
+  function initTodoCards() {
+    var scope = document.querySelector('[data-check-scope="week"]');
+    if (!scope) return;
+    fetch('/api/today', { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        var sections = {};
+        scope.querySelectorAll('section').forEach(function (sec) {
+          var num = sec.querySelector('.num');
+          if (num) sections[num.textContent.trim()] = sec;
+        });
+        d.cards.forEach(function (card) {
+          var sec = sections[TAG[card.category]];
+          if (!sec) return;
+          var row = todoCardRow(card);
+          var same = TOPIC_TASK[card.topicKey];
+          var old = same && sec.querySelector('[data-check][data-title="' + same + '"]');
+          if (old && old.closest('[data-row]')) {
+            old.closest('[data-row]').replaceWith(row);
+          } else {
+            var head = sec.firstElementChild;
+            head.insertAdjacentElement('afterend', row);
+          }
+        });
+        updateCounts();
+      })
+      .catch(function () {});
+  }
+
+  // 뒤로 가기로 돌아오면 저장된 예전 화면 대신 새로 그린다 (두 화면 체크가 어긋나 보이지 않게)
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   function initToday() {
     var list = document.querySelector('[data-today-list]');
@@ -588,6 +654,7 @@
     initFoodStores();
     initWeather();
     initToday();
+    initTodoCards();
   }
 
   loadMe()
