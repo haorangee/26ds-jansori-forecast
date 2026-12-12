@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
+import Link from 'next/link';
 import { BackLink } from '@/components/BackLink';
 import { BottomNav } from '@/components/BottomNav';
 import { DoneButton } from '@/components/DoneButton';
@@ -113,6 +114,14 @@ export default function HealthInfoPage() {
         <Suspense fallback={<CheckupSkeleton />}>
           <CheckupSection />
         </Suspense>
+        <Link className="card lg" href="/info/health/pharmacy" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 20px', textDecoration: 'none', color: 'inherit' }}>
+          <span aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: 44, height: 44, borderRadius: 14, background: '#E3F4EA', fontSize: 22 }}>💊</span>
+          <span style={{ flex: 1 }}>
+            <span style={{ display: 'block', fontSize: 16, fontWeight: 800 }}>지금 문 연 약국</span>
+            <span className="sub" style={{ display: 'block', fontSize: 13, marginTop: 2 }}>내 위치 근처 · 영업 중인 곳만</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </Link>
         <HomeTraining />
       </div>
       <BottomNav />
