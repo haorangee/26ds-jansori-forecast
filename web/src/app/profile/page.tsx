@@ -68,7 +68,7 @@ async function ProfileBody({ searchParams }: { searchParams: Promise<{ id?: stri
           <p style={{ marginTop: 4, fontSize: 22, fontWeight: 900, color: '#7A3A0B' }}>{stats?.streak ?? 0}일</p>
         </div>
         <div className="card" style={{ padding: '14px 12px', borderRadius: 16 }}>
-          <p style={{ fontSize: 12, fontWeight: 700, color: '#4C5A85' }}>스탬프</p>
+          <p style={{ fontSize: 12, fontWeight: 700, color: '#4C5A85' }}>누적 스탬프</p>
           <p style={{ marginTop: 4, fontSize: 22, fontWeight: 900 }}>{stats?.stamps ?? 0}개</p>
         </div>
         <div className="card" style={{ padding: '14px 12px', borderRadius: 16 }}>
