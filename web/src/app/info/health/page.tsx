@@ -33,8 +33,8 @@ async function CheckupSection() {
 
   const info = checkupInfo(user.birthYear, user.gender, new Date());
   const headline = info.eligibleThisYear
-    ? [`${user.name}님은 올해`, '검진 대상이에요']
-    : [`${user.name}님의 다음 검진은`, `${info.nextYear}년이에요`];
+    ? [user.name ? `${user.name}님은 올해` : '올해 나는', '검진 대상이에요']
+    : [user.name ? `${user.name}님의 다음 검진은` : '나의 다음 검진은', `${info.nextYear}년이에요`];
 
   return (
     <section className="card lg" aria-labelledby="hc">

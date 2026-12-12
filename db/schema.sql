@@ -23,8 +23,10 @@ CREATE TABLE regions (
 CREATE TABLE users (
     id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     auth_provider     VARCHAR(20) NOT NULL DEFAULT 'anonymous'
-                      CHECK (auth_provider IN ('anonymous', 'kakao', 'toss')),
-    provider_user_id  VARCHAR(100),
+                      CHECK (auth_provider IN ('anonymous', 'password', 'kakao', 'toss')),
+    provider_user_id  VARCHAR(100), -- password 로그인이면 아이디
+    password_hash     TEXT,         -- password 로그인만 (scrypt)
+    name              VARCHAR(20),  -- 회원가입 때 받은 이름
     birth_year        INT CHECK (birth_year BETWEEN 1900 AND 2100),
     gender            VARCHAR(24)
                       CHECK (gender IN ('female', 'male', 'other', 'prefer_not_to_say')),
@@ -37,7 +39,8 @@ CREATE TABLE users (
     CHECK (
         (auth_provider = 'anonymous' AND provider_user_id IS NULL) OR
         (auth_provider <> 'anonymous' AND provider_user_id IS NOT NULL)
-    )
+    ),
+    CHECK (auth_provider <> 'password' OR password_hash IS NOT NULL)
 );
 CREATE UNIQUE INDEX uq_users_provider_identity
     ON users(auth_provider, provider_user_id)

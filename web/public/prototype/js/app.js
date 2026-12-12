@@ -1,4 +1,5 @@
-// 잔소리 예보 화면 동작 (서버 연결 전 데모용)
+// 잔소리 예보 화면 동작
+// 내 정보·오늘 카드·했어요 기록은 서버(/api/me, /api/today)에서 읽고 쓴다. 공과금은 아직 브라우저 저장소.
 // data-* 속성만 보고 동작하므로, 화면 HTML에 속성을 붙이면 같은 동작을 재사용할 수 있다.
 (function () {
   'use strict';
@@ -274,9 +275,9 @@
     var summary = document.querySelector('[data-profile-summary]');
     var greeting = document.querySelector('[data-home-greeting]');
     var healthBadge = document.querySelector('[data-info-health-badge]');
-    if (name) name.textContent = '내 정보';
+    if (name) name.textContent = profile && profile.name ? profile.name + '님' : '내 정보';
     if (summary) summary.textContent = profile ? (profile.occupation === 'student' ? '학생' : profile.occupation === 'job_seeker' ? '취준생' : profile.occupation === 'employee' ? '직장인' : '기타') + ' · ' + profile.district : '온보딩에서 정보를 입력해 주세요';
-    if (greeting) greeting.textContent = profile ? profile.district + ', 오늘의 예보' : '오늘의 예보';
+    if (greeting) greeting.textContent = profile ? (profile.name ? profile.name + '님, 오늘의 예보' : profile.district + ', 오늘의 예보') : '오늘의 예보';
 
     var healthCopy = document.querySelector('[data-home-health-copy]');
     if (healthCopy) {
@@ -458,11 +459,149 @@
       });
   }
 
-  initOnboarding();
-  initProfileSummary();
-  initHealthProfile();
-  initFoodStores();
-  initWeather();
+  // ---- 서버의 내 정보 → 화면 (브라우저 저장소는 화면 그리기용 복사본) ----
+  var PAGE = location.pathname.split('/').pop() || 'index.html';
+  var PUBLIC_PAGES = ['index.html', 'onboarding.html'];
+
+  function loadMe() {
+    return fetch('/api/me', { cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+      if (res.status === 401) return null;
+      if (!res.ok) throw new Error('me ' + res.status);
+      return res.json();
+    });
+  }
+
+  function cacheProfile(me) {
+    if (!me || !me.onboarded) { try { localStorage.removeItem(PROFILE_KEY); } catch (_) {} return; }
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        name: me.name, district: me.district, dong: me.dong,
+        birthYear: me.birthYear, gender: me.gender, occupation: me.occupation,
+      }));
+    } catch (_) {}
+  }
+
+  function setStreak(me) {
+    document.querySelectorAll('[data-streak]').forEach(function (el) {
+      el.setAttribute('data-streak', String(me ? me.streak : 0));
+      el.setAttribute('data-streak-live', '');
+      el.textContent = me ? me.streak : 0;
+    });
+  }
+
+  var TAG = { health: '의', food: '식', home: '주' };
+  var DETAIL = {
+    health_checkup: '/info/health', home_training: '/info/health',
+    good_price_store: '/info/food', waste_sorting: '/info/food',
+    cold_wave: '/info/home', freeze_pipe: '/info/home', heat_wave: '/info/home', bill_due: '/info/home',
+  };
+  var CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  var ARROW_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8792B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+  function taskRow(card) {
+    var done = card.response === 'done';
+    var row = document.createElement('div');
+    row.className = 'task' + (done ? ' is-done' : '');
+    row.setAttribute('data-row', '');
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'check';
+    btn.setAttribute('data-check', '');
+    btn.setAttribute('data-card-id', card.id);
+    btn.setAttribute('aria-pressed', String(done));
+    btn.setAttribute('aria-label', card.title + (done ? ' 완료 취소' : ' 했어요'));
+    btn.innerHTML = CHECK_SVG;
+
+    var main = document.createElement('div');
+    main.className = 'task-main';
+    var head = document.createElement('div');
+    head.style.cssText = 'display:flex;align-items:center;gap:6px';
+    var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = TAG[card.category] || '';
+    var title = document.createElement('span'); title.className = 'task-title'; title.textContent = card.title;
+    head.append(tag, title);
+    main.appendChild(head);
+    if (card.body) {
+      var body = document.createElement('p'); body.className = 'small'; body.style.marginTop = '3px'; body.textContent = card.body;
+      main.appendChild(body);
+    }
+
+    var link = document.createElement('a');
+    link.className = 'icon-btn'; link.style.width = '32px';
+    link.href = DETAIL[card.topicKey] || '/info';
+    link.setAttribute('aria-label', card.title + ' 자세히');
+    link.innerHTML = ARROW_SVG;
+
+    row.append(btn, main, link);
+
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      function apply(v) {
+        btn.setAttribute('aria-pressed', String(v));
+        row.classList.toggle('is-done', v);
+        btn.setAttribute('aria-label', card.title + (v ? ' 완료 취소' : ' 했어요'));
+        updateCounts();
+      }
+      apply(on);
+      btn.disabled = true;
+      fetch('/api/today/check', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+        body: JSON.stringify({ cardId: card.id, done: on }),
+      })
+        .then(function (res) { if (!res.ok) throw new Error('check ' + res.status); return loadMe(); })
+        .then(function (me) { if (me) setStreak(me); })
+        .catch(function () { apply(!on); alert('저장하지 못했어요. 잠시 후 다시 눌러 주세요.'); })
+        .then(function () { btn.disabled = false; });
+    });
+    return row;
+  }
+
+  function initToday() {
+    var list = document.querySelector('[data-today-list]');
+    if (!list) return;
+    fetch('/api/today', { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (res) { return res.json().then(function (d) { if (!res.ok || !d.ok) throw new Error(d.error || '오늘 카드를 불러오지 못했어요.'); return d; }); })
+      .then(function (d) {
+        list.replaceChildren();
+        document.querySelectorAll('[data-total-count]').forEach(function (el) { el.textContent = d.cards.length; });
+        if (!d.cards.length) {
+          var p = document.createElement('p'); p.className = 'small'; p.style.padding = '14px 2px';
+          p.textContent = '오늘은 챙길 잔소리가 없어요. 푹 쉬어요!';
+          list.appendChild(p);
+        }
+        d.cards.forEach(function (card) { list.appendChild(taskRow(card)); });
+        updateCounts();
+      })
+      .catch(function (e) {
+        list.replaceChildren();
+        var p = document.createElement('p'); p.className = 'small'; p.style.padding = '14px 2px';
+        p.textContent = e.message === 'onboarding_required' ? '온보딩을 마치면 오늘의 잔소리가 와요.' : '오늘 카드를 불러오지 못했어요. 새로고침해 주세요.';
+        list.appendChild(p);
+      });
+  }
+
+  function runPage(me) {
+    if (me) { cacheProfile(me); setStreak(me); }
+    initOnboarding();
+    initProfileSummary();
+    initHealthProfile();
+    initFoodStores();
+    initWeather();
+    initToday();
+  }
+
+  loadMe()
+    .then(function (me) {
+      if (!me) {
+        cacheProfile(null);
+        if (PUBLIC_PAGES.indexOf(PAGE) < 0) { location.replace('/prototype/index.html'); return; }
+      } else if (!me.onboarded && PUBLIC_PAGES.indexOf(PAGE) < 0) {
+        location.replace('/onboarding'); return;
+      }
+      runPage(me);
+    })
+    .catch(function () { runPage(null); }); // 서버에 못 닿으면 마지막으로 받은 정보로 그린다
+
   initBills();
   checkBillReminders();
   window.setInterval(checkBillReminders, 60 * 1000);
@@ -482,6 +621,7 @@
 
     // 홈: 오늘 할 일을 다 하면 연속 기록 +1
     document.querySelectorAll('[data-streak]').forEach(function (el) {
+      if (el.hasAttribute('data-streak-live')) return; // 서버 값이면 이미 오늘 기록이 들어 있다
       var base = Number(el.getAttribute('data-streak'));
       var scope = document.querySelector('[data-check-scope="today"]');
       if (!scope) return;
