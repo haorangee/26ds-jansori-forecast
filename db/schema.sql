@@ -161,6 +161,16 @@ CREATE TABLE stamps (
 );
 CREATE INDEX idx_stamps_user_date ON stamps(user_id, stamp_date DESC);
 
+-- 할 일 화면(이번 주 할 일) 체크. 체크 1개 = 스탬프 1개로 센다.
+CREATE TABLE task_checks (
+    user_id     UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    week_start  DATE NOT NULL,
+    task_key    VARCHAR(60) NOT NULL,
+    checked_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, week_start, task_key)
+);
+CREATE INDEX idx_task_checks_user_time ON task_checks(user_id, checked_at DESC);
+
 -- 클릭/열람/푸시 반응 분석. props에는 민감정보를 넣지 않는다.
 CREATE TABLE event_logs (
     id           BIGSERIAL PRIMARY KEY,

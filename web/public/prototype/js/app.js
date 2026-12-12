@@ -631,34 +631,63 @@
     });
   }
 
-  document.querySelectorAll('[data-check]').forEach(function (btn) {
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(CHECKS_KEY) || '{}'); } catch (_) { saved = {}; }
+  // 할 일 화면(이번 주 할 일) 체크는 서버(/api/tasks)에 저장해 내 정보의 스탬프와 맞춘다.
+  // 서버에 못 닿으면 예전처럼 이 브라우저에만 저장한다.
+  var weekServer = false;
+
+  function setPressed(btn, on) {
     var title = btn.getAttribute('data-title') || '';
-    if (!Object.prototype.hasOwnProperty.call(saved, title)) {
-      saved[title] = btn.getAttribute('aria-pressed') === 'true';
-      try { localStorage.setItem(CHECKS_KEY, JSON.stringify(saved)); } catch (_) {}
-    } else {
-      var initiallyOn = saved[title] === true;
-      btn.setAttribute('aria-pressed', String(initiallyOn));
-      var initialRow = btn.closest('[data-row]');
-      if (initialRow) initialRow.classList.toggle('is-done', initiallyOn);
-      btn.setAttribute('aria-label', title + (initiallyOn ? ' 완료 취소' : ' 했어요'));
-    }
+    btn.setAttribute('aria-pressed', String(on));
+    var row = btn.closest('[data-row]');
+    if (row) row.classList.toggle('is-done', on);
+    btn.setAttribute('aria-label', title + (on ? ' 완료 취소' : ' 했어요'));
+  }
+
+  function readLocalChecks() {
+    try { return JSON.parse(localStorage.getItem(CHECKS_KEY) || '{}'); } catch (_) { return {}; }
+  }
+
+  function saveLocalCheck(title, on) {
+    var saved = readLocalChecks();
+    saved[title] = on;
+    try { localStorage.setItem(CHECKS_KEY, JSON.stringify(saved)); } catch (_) {}
+  }
+
+  var staticChecks = Array.prototype.slice.call(document.querySelectorAll('[data-check][data-title]'));
+
+  staticChecks.forEach(function (btn) {
+    var title = btn.getAttribute('data-title') || '';
+    var saved = readLocalChecks();
+    setPressed(btn, saved[title] === true);
     btn.addEventListener('click', function () {
       var on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', String(on));
-      var row = btn.closest('[data-row]');
-      if (row) row.classList.toggle('is-done', on);
-      var title = btn.getAttribute('data-title') || '';
-      var saved = {};
-      try { saved = JSON.parse(localStorage.getItem(CHECKS_KEY) || '{}'); } catch (_) { saved = {}; }
-      saved[title] = on;
-      try { localStorage.setItem(CHECKS_KEY, JSON.stringify(saved)); } catch (_) {}
-      btn.setAttribute('aria-label', title + (on ? ' 완료 취소' : ' 했어요'));
+      setPressed(btn, on);
       updateCounts();
+      if (!weekServer) { saveLocalCheck(title, on); return; }
+      btn.disabled = true;
+      fetch('/api/tasks', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+        body: JSON.stringify({ taskKey: title, done: on }),
+      })
+        .then(function (res) { if (!res.ok) throw new Error('tasks ' + res.status); saveLocalCheck(title, on); })
+        .catch(function () { setPressed(btn, !on); updateCounts(); alert('저장하지 못했어요. 잠시 후 다시 눌러 주세요.'); })
+        .then(function () { btn.disabled = false; });
     });
   });
+
+  if (staticChecks.length) {
+    fetch('/api/tasks', { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        weekServer = true;
+        var done = {};
+        d.checks.forEach(function (t) { done[t] = true; });
+        staticChecks.forEach(function (btn) { setPressed(btn, done[btn.getAttribute('data-title') || ''] === true); });
+        updateCounts();
+      })
+      .catch(function () {});
+  }
   updateCounts();
 
   // 2) 한 개만 고르는 칩: [data-choice-group] 안의 버튼

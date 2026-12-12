@@ -48,3 +48,11 @@ export function daysBetweenKst(from: Date, to: Date): number {
   const b = toKst(to);
   return Math.round((Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 86400000);
 }
+
+/** 한국 날짜 기준 그 주 월요일 YYYY-MM-DD */
+export function kstWeekStart(date: Date): string {
+  const p = toKst(date);
+  const d = new Date(Date.UTC(p.year, p.month - 1, p.day));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}

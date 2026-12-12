@@ -73,7 +73,7 @@ async function ProfileBody({ searchParams }: { searchParams: Promise<{ id?: stri
         </div>
         <div className="card" style={{ padding: '14px 12px', borderRadius: 16 }}>
           <p style={{ fontSize: 12, fontWeight: 700, color: '#4C5A85' }}>이번 달</p>
-          <p style={{ marginTop: 4, fontSize: 22, fontWeight: 900 }}>{stats ? `${stats.monthDone}/${Math.max(stats.monthCards, stats.monthDone)}` : '0/0'}</p>
+          <p style={{ marginTop: 4, fontSize: 22, fontWeight: 900 }}>{stats?.monthDone ?? 0}개</p>
         </div>
       </div>
 
