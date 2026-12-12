@@ -20,7 +20,7 @@
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
         <div>
           <p style="font-size:13px;font-weight:700;color:#4C5A85">국가 일반건강검진</p>
-          <h2 id="hc" style="margin-top:4px;font-size:22px;line-height:1.3;font-weight:900;letter-spacing:-.6px">땡땡님은 올해<br>검진 대상이에요</h2>
+          <h2 id="hc" data-health-headline style="margin-top:4px;font-size:22px;line-height:1.3;font-weight:900;letter-spacing:-.6px">올해<br>검진 대상이에요</h2>
         </div>
         <div style="text-align:center;padding:10px 12px;border-radius:16px;background:#FFE8E3">
           <p style="font-size:12px;font-weight:700;color:#9B2C17">마감까지</p>
@@ -30,14 +30,14 @@
       <div class="grid-2" style="margin-top:16px">
         <div style="padding:12px;border-radius:14px;background:#F3F5FA">
           <p style="font-size:12px;color:#4C5A85">대상</p>
-          <p style="margin-top:2px;font-size:15px;font-weight:700">짝수년생 (2004년생)</p>
+          <p data-health-birth style="margin-top:2px;font-size:15px;font-weight:700">출생연도 입력 필요</p>
         </div>
-        <div style="padding:12px;border-radius:14px;background:#F3F5FA">
+        <div data-health-deadline-card style="padding:12px;border-radius:14px;background:#F3F5FA">
           <p style="font-size:12px;color:#4C5A85">기한</p>
-          <p style="margin-top:2px;font-size:15px;font-weight:700">12월 31일까지</p>
+          <p data-health-deadline style="margin-top:2px;font-size:15px;font-weight:700">온보딩에서 출생연도를 입력해 주세요</p>
         </div>
       </div>
-      <p style="margin-top:14px;font-size:13px;line-height:1.6;color:#4C5A85">일반검진은 본인 부담이 없어요. 연말엔 예약이 몰리니 이번 주에 잡아두세요. 정확한 대상 여부는 공단에서 확인해요.</p>
+      <p data-health-copy style="margin-top:14px;font-size:13px;line-height:1.6;color:#4C5A85">정확한 대상 여부는 공단에서 확인해요.</p>
       <a class="btn md" href="https://www.nhis.or.kr" target="_blank" rel="noopener" style="margin-top:14px">
         건강보험공단에서 대상 조회
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>

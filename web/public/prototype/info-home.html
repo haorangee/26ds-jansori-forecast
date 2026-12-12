@@ -19,7 +19,7 @@
     <section class="card dark lg" aria-labelledby="fz" style="padding:18px 20px">
       <div style="display:flex;align-items:center;justify-content:space-between">
         <span class="pill red">동파 위험 높음</span>
-        <span style="font-size:12px;color:#B9C7E6">안암동 · 예시 예보</span>
+        <span data-weather-region style="font-size:12px;color:#B9C7E6">지역 예보</span>
       </div>
       <h2 id="fz" style="margin-top:10px;font-size:20px;line-height:1.35;font-weight:900;letter-spacing:-.6px">영하가 14시간 이어져요<br>수도 계량기를 감싸 주세요</h2>
       <div id="hourly" aria-label="시간별 기온" style="margin-top:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:92px"></div>
@@ -43,7 +43,7 @@
       </ol>
     </section>
 
-    <a class="card soft" href="profile.html" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;text-decoration:none">
+    <a class="card soft" href="bills.html" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;text-decoration:none">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
       <span style="flex:1;font-size:15px;font-weight:700">공과금 날짜 등록하고 알림 받기</span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -57,26 +57,5 @@
   </nav>
 </main>
 <script src="js/app.js"></script>
-<script>
-  // 시간별 기온 막대 (예시 값 — 나중에 /today API의 예보 값으로 교체)
-  (function () {
-    var hours = [['21시', -4], ['00시', -7], ['03시', -9], ['06시', -9], ['09시', -6], ['12시', -2]];
-    var box = document.getElementById('hourly');
-    hours.forEach(function (h) {
-      var col = document.createElement('div');
-      col.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
-      var t = document.createElement('span');
-      t.style.cssText = 'font-size:12px;font-weight:700';
-      t.textContent = h[1] + '°';
-      var bar = document.createElement('div');
-      bar.style.cssText = 'width:100%;border-radius:8px;background:#8EA3CF;height:' + Math.round(Math.abs(h[1]) / 9 * 48 + 6) + 'px';
-      var at = document.createElement('span');
-      at.style.cssText = 'font-size:11px;color:#B9C7E6';
-      at.textContent = h[0];
-      col.appendChild(t); col.appendChild(bar); col.appendChild(at);
-      box.appendChild(col);
-    });
-  })();
-</script>
 </body>
 </html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공과금 날짜 등록 · 잔소리 예보</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app has-nav">
+  <div class="page" style="gap:16px">
+    <div class="title-row">
+      <a class="icon-btn start" href="info-home.html" aria-label="주 화면으로">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <h1 class="h1-sm">공과금 날짜 등록</h1>
+    </div>
+
+    <div>
+      <p class="sub">내가 정한 납부일을 기억해 둘게요.</p>
+      <p class="small" style="margin-top:5px">등록한 날짜에 알림을 받으려면 먼저 브라우저 알림을 켜 주세요.</p>
+    </div>
+
+    <section class="card lg" aria-labelledby="bill-form-title">
+      <h2 id="bill-form-title" class="h2" style="margin-bottom:14px">납부 일정 추가</h2>
+      <form id="bill-form" style="display:flex;flex-direction:column;gap:14px">
+        <label class="field">
+          <span class="label">항목</span>
+          <select class="input" name="kind" required>
+            <option value="">선택해 주세요</option>
+            <option value="월세">월세</option>
+            <option value="관리비">관리비</option>
+            <option value="전기요금">전기요금</option>
+            <option value="가스요금">가스요금</option>
+            <option value="수도요금">수도요금</option>
+            <option value="통신비">통신비</option>
+            <option value="세금">세금</option>
+            <option value="직접 입력">직접 입력</option>
+          </select>
+        </label>
+        <label class="field" id="bill-custom-wrap" hidden>
+          <span class="label">항목 이름</span>
+          <input class="input" name="customLabel" maxlength="40" placeholder="예: 학자금 대출">
+        </label>
+        <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+          <legend class="label" style="margin-bottom:8px">반복 방식</legend>
+          <div class="grid-2" data-choice-group aria-label="반복 방식">
+            <button class="choice" type="button" data-value="monthly" aria-pressed="true">매월 반복</button>
+            <button class="choice" type="button" data-value="once" aria-pressed="false">한 번만</button>
+          </div>
+        </fieldset>
+        <label class="field" id="bill-day-wrap">
+          <span class="label">매월 납부일</span>
+          <select class="input" name="dayOfMonth" required>
+            <option value="">날짜를 선택해 주세요</option>
+          </select>
+        </label>
+        <label class="field" id="bill-date-wrap" hidden>
+          <span class="label">납부 날짜</span>
+          <input class="input" name="dueDate" type="date">
+        </label>
+        <button class="btn md" type="submit">일정 저장하기</button>
+      </form>
+    </section>
+
+    <section class="card soft" style="padding:14px 16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <h2 class="h2">브라우저 알림</h2>
+          <p class="small" id="bill-notification-status" style="margin-top:4px">알림 권한을 확인하고 있어요.</p>
+        </div>
+        <button class="btn md outline" id="bill-notification-button" type="button" style="height:auto;min-height:42px;padding:8px 12px;white-space:nowrap;font-size:13px">알림 켜기</button>
+      </div>
+      <button class="choice" id="bill-test-notification" type="button" style="width:100%;margin-top:12px">테스트 알림 보내기</button>
+    </section>
+
+    <section aria-labelledby="bill-list-title" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 id="bill-list-title" class="h2">등록한 일정</h2>
+        <span class="small" data-bill-count>0개</span>
+      </div>
+      <div id="bill-list" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="small" id="bill-empty">아직 등록한 일정이 없어요.</p>
+    </section>
+
+    <p class="tiny" style="line-height:1.6">알림은 이 기기의 브라우저에 저장돼요. 해당 날짜에 사이트가 열려 있어야 알림을 받을 수 있고, 브라우저나 기기를 닫아 둔 동안의 알림은 아직 지원하지 않아요.</p>
+  </div>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <a href="home.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+    <a href="todo.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 3 3 5-6"/></svg>할 일</a>
+    <a href="info.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>정보</a>
+  </nav>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

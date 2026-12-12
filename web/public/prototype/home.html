@@ -21,7 +21,7 @@
 
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
       <div>
-        <p class="sub" style="font-weight:500">땡땡님, 오늘의 예보</p>
+        <p class="sub" data-home-greeting style="font-weight:500">오늘의 예보</p>
         <h1 class="h1" style="margin-top:2px">잔소리 3개 내려요</h1>
       </div>
       <span class="pill amber">
@@ -33,10 +33,10 @@
     <div class="card dark" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B9C7E6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>
       <div style="flex:1">
-        <p style="font-size:13px;color:#C9D3EC">성북구 안암동 · 오늘 밤</p>
-        <p style="margin-top:1px;font-size:17px;font-weight:700">최저 -9° 한파, 동파 주의</p>
+        <p data-home-weather-region style="font-size:13px;color:#C9D3EC">지역 예보 · 오늘 밤</p>
+        <p data-home-weather-headline style="margin-top:1px;font-size:17px;font-weight:700">날씨를 불러오는 중...</p>
       </div>
-      <span style="font-size:30px;font-weight:900;letter-spacing:-1px">-9°</span>
+      <span data-home-weather-temp style="font-size:30px;font-weight:900;letter-spacing:-1px"></span>
     </div>
 
     <section class="card" data-check-scope="today" aria-labelledby="todo-h" style="padding:16px 16px 8px">
@@ -65,7 +65,7 @@
         </button>
         <div class="task-main">
           <div style="display:flex;align-items:center;gap:6px"><span class="tag">의</span><span class="task-title">건강검진 예약하기</span></div>
-          <p class="small" style="margin-top:3px">2026년 짝수년생 대상 · 12월 31일 마감</p>
+          <p class="small" data-home-health-copy style="margin-top:3px">검진 정보를 불러오는 중...</p>
         </div>
         <a class="icon-btn" style="width:32px" href="/info/health" aria-label="건강검진 예약하기 자세히">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8792B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -78,7 +78,7 @@
         </button>
         <div class="task-main">
           <div style="display:flex;align-items:center;gap:6px"><span class="tag">식</span><span class="task-title">착한가격가게 한 곳 가보기</span></div>
-          <p class="small" style="margin-top:3px">안암동 근처 3곳, 7,000원 이하 메뉴</p>
+          <p class="small" data-home-food-copy style="margin-top:3px">동네 외식업소 확인하기</p>
         </div>
         <a class="icon-btn" style="width:32px" href="/info/food" aria-label="착한가격가게 한 곳 가보기 자세히">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8792B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>

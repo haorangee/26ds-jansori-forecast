@@ -25,18 +25,13 @@
       </div>
     </section>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap" data-choice-group data-filter-target="#store-list" role="group" aria-label="업종">
-      <button type="button" class="choice round" aria-pressed="true" data-value="all">전체</button>
-      <button type="button" class="choice round" aria-pressed="false" data-value="food">외식</button>
-      <button type="button" class="choice round" aria-pressed="false" data-value="service">생활 서비스</button>
-    </div>
-
     <div style="display:flex;align-items:baseline;justify-content:space-between">
-      <h2 style="font-size:16px;font-weight:900">안암동 근처 착한가격가게</h2>
-      <span class="tiny">예시 데이터</span>
+      <h2 data-food-heading style="font-size:16px;font-weight:900">동네 착한가격 외식업소</h2>
+      <span data-food-count class="tiny"></span>
     </div>
 
-    <div id="store-list" style="display:flex;flex-direction:column;gap:10px">
+    <div id="store-list" data-store-list style="display:flex;flex-direction:column;gap:10px" aria-live="polite">
+      <p class="small">온보딩에서 구를 입력하면 해당 지역의 외식업소를 불러와요.</p>
       <article data-cat="food" class="card" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px">
         <div style="width:52px;height:52px;flex:none;border-radius:14px;background:#DDE3F0;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E3A63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1.5-5h15L21 10M4 10v10h16V10M3 10h18M9 20v-5h6v5"/></svg></div>
         <div style="flex:1;min-width:0"><p style="font-size:15px;font-weight:700">OO분식</p><p class="small" style="margin-top:2px">한식 · 도보 4분</p></div>
