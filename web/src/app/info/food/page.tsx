@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { getOptionalUser } from "@/features/dev/testUser";
+import { findRegion } from "@/features/regions/regions";
 // 서버 컴포넌트라서 기존 서버 키(.env.local의 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)로 읽는다
 import { supabaseAdmin } from "@/lib/supabase/server";
 import styles from "../ui.module.css";
@@ -19,7 +21,7 @@ type Store = {
   address: string | null;
   menus: Menu[] | null;
 };
-type SearchParams = Promise<{ gu?: string | string[] }>;
+type SearchParams = Promise<{ gu?: string | string[]; mode?: string | string[] }>;
 
 export default function FoodPage({ searchParams }: { searchParams: SearchParams }) {
   return (
@@ -52,24 +54,53 @@ export default function FoodPage({ searchParams }: { searchParams: SearchParams 
 async function FoodStores({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const rawGu = Array.isArray(params.gu) ? params.gu[0] : params.gu;
-  const selectedGu = rawGu && districts.includes(rawGu) ? rawGu : "";
+  const rawMode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
+  const queryGu = rawGu && districts.includes(rawGu) ? rawGu : "";
+  const mode = rawMode === "home" || rawMode === "out" ? rawMode : queryGu ? "out" : "";
+  const user = await getOptionalUser();
+  const onboardingGu = user?.onboarded ? findRegion(user.regionCode)?.gu : "";
+  const homeGu = onboardingGu && districts.includes(onboardingGu) ? onboardingGu : "";
+  const selectedGu = mode === "home" ? homeGu : mode === "out" ? queryGu : "";
 
   return (
     <>
-      <form className={styles.filterForm} action="/info/food" method="get">
-        <label htmlFor="district" className={styles.filterLabel}>서울 어느 구에서 찾을까요?</label>
-        <div className={styles.filterControls}>
-          <select id="district" name="gu" className={styles.select} defaultValue={selectedGu} required>
-            <option value="" disabled>구를 선택해 주세요</option>
-            {districts.map((district) => <option key={district} value={district}>{district}</option>)}
-          </select>
-          <button className={styles.filterButton} type="submit">찾기</button>
-        </div>
-      </form>
+      <div className={styles.locationChoices}>
+        <form action="/info/food" method="get">
+          <input type="hidden" name="mode" value="home" />
+          <button className={`${styles.locationButton} ${mode === "home" ? styles.locationButtonActive : ""}`} type="submit" aria-pressed={mode === "home"}>
+            집 주변이예요
+          </button>
+        </form>
+        <form action="/info/food" method="get">
+          <input type="hidden" name="mode" value="out" />
+          <button className={`${styles.locationButton} ${mode === "out" ? styles.locationButtonActive : ""}`} type="submit" aria-pressed={mode === "out"}>
+            외출 중 이예요
+          </button>
+        </form>
+      </div>
 
-      {!selectedGu ? (
+      {mode === "out" && (
+        <form className={styles.filterForm} action="/info/food" method="get">
+          <input type="hidden" name="mode" value="out" />
+          <label htmlFor="district" className={styles.filterLabel}>서울 어느 구에서 찾을까요?</label>
+          <div className={styles.filterControls}>
+            <select id="district" name="gu" className={styles.select} defaultValue={queryGu || homeGu} required>
+              <option value="" disabled>구를 선택해 주세요</option>
+              {districts.map((district) => <option key={district} value={district}>{district}</option>)}
+            </select>
+            <button className={styles.filterButton} type="submit">찾기</button>
+          </div>
+        </form>
+      )}
+
+      {mode === "home" && !homeGu && (
+        <p className={styles.emptyState}>온보딩에서 사는 동네를 설정하면 집 주변 외식업소를 찾아드려요.</p>
+      )}
+      {mode === "out" && !queryGu && (
         <p className={styles.emptyState}>구를 선택하면 해당 지역의 외식업소만 보여드릴게요.</p>
-      ) : (
+      )}
+      {mode === "home" && homeGu && <StoreResults district={homeGu} />}
+      {mode === "out" && queryGu && (
         <StoreResults district={selectedGu} />
       )}
     </>

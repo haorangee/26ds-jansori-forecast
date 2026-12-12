@@ -42,6 +42,10 @@
 .missionLabel { color: #b9c7e6; font-size: 12px; font-weight: 700; letter-spacing: .5px; }
 .mission h2 { margin-top: 5px; font-size: 19px; line-height: 1.4; font-weight: 900; }
 .mission > p:last-child { margin-top: 10px; color: #c9d3ec; font-size: 13px; }
+.locationChoices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.locationChoices form { min-width: 0; }
+.locationButton { width: 100%; min-height: 46px; padding: 0 8px; border: 1px solid #d5dbea; border-radius: 12px; background: #fff; color: #2e3a63; font: inherit; font-size: 14px; font-weight: 700; }
+.locationButtonActive { border-color: #343a63; background: #343a63; color: #fff; }
 .filterForm { padding: 16px; border: 1px solid #dde3f0; border-radius: 18px; background: #fff; }
 .filterLabel { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 800; }
 .filterControls { display: flex; gap: 8px; }
